@@ -66,26 +66,31 @@ clear-cache() {
     echo "cleaning yay cache"
     echo "------------------"
     yay -Scc
-    
+
     echo
     echo "cleaning local cache folder"
     echo "---------------------------"
     rm -rf ~/.cache/*
-    
+
     echo
     echo "cleaning golang cache"
     echo "---------------------"
     go clean -testcache -modcache
-    
+
+    echo
+    echo "cleaning npm cache"
+    echo "---------------------"
+    npm cache clean --force
+
     echo
     echo "cleaning docker cache"
     echo "---------------------"
     docker system prune --all --volumes --force
-    
+
     echo
     echo "cleaning poetry cache"
     echo "---------------------"
-    for cache in $(poetry cache list)                                                                                                                       
+    for cache in $(poetry cache list)
     do
         poetry cache clear $cache --all
     done
