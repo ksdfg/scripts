@@ -180,7 +180,6 @@ jemalloc
 jmtpfs
 jq
 json-glib
-junction
 jxrlib
 k9s
 kaccounts-integration
